@@ -62,8 +62,8 @@ The following are for all editing and search operations:
 * ![minus](icons/minus.svg): resets and removes options; removes objects
 * ![trash](icons/trash.svg): in principle, irrevocably deletes the relevant entry, object, or context
 * ![pen](icons/pen.svg): calls up a form in which objects can be created or modified
-* ![edit](icons/edit.svg): initiates a editing process
-* ![bla](icons/bla.svg): temporarily saves on the clipboard
+* ![edit](icons/edit.svg): initiates an editing process
+* ![clipboard](icons/bla.svg): temporarily saves on the clipboard
 
 Help and interaction with the database managers:
 
@@ -79,7 +79,7 @@ Successful edits are confirmed by a grey box at the top of the screen, which des
 
 ### Breakdown into domains, collections, and directories
 
-With ConedaKOR, the database content can be structured according to access rights and content-dependant aspects. *Domains* segment the data within a database according to access rights. For example, media that cannot be viewed by users for copyright reasons can still be kept and maintained within the same database. Domains are therefore subgroups in the database that are justified from an administrative standpoint.
+With ConedaKOR, the database content can be structured according to access rights and content-dependent aspects. *Domains* segment the data within a database according to access rights. For example, media that cannot be viewed by users for copyright reasons can still be kept and maintained within the same database. Domains are therefore subgroups in the database that are justified from an administrative standpoint.
 
 *Collections* group together entities according to content-related aspects and are available to administrators in the form of global collections as well as to individual users as personal collections. These could be designated object groups or a seminar topic, for example. However, the entities are always locatable independent of the collection, and they can be part of more than one collection. If necessary, a collection can also be made publicly available and, with corresponding approval, can also be viewed by users without a user account.
 
@@ -87,11 +87,11 @@ With *directories*, global collections can be grouped further, for instance, to 
 
 ### Looking at a data entry: The entity page
 
-A data entry consists of the entities and their relations. When a user views an entity, the relations are also displayed, along with the various descriptive entries. If the entity is linked to a medium, this is visible as a thumbnail. In addition, depending on the database settings, the *reference data* will also be made accessible to the users.
+A data entry consists of the entities and their relations. When a user views an entity, the relations are also displayed, along with the various descriptive entries. If the entity is linked to a medium, this is visible as a thumbnail. In addition, depending on the database settings, the *master data* will also be made accessible to the users.
 
-The *reference data* contain an automatically generated Universally Unique Identifier (UUID) for the entity in question. The information in the *domains* shows to which segment of the database the entity belongs, and "degree" indicates the number of linked entities. An entity linked to a medium has "Degree: 1", while an isolated entity has the value "0". Information on the authorship of the entity and on its editing can, on the one hand, support quality control and, on the other hand, be seen as a micro-publication.
+The *master data* contain an automatically generated Universally Unique Identifier (UUID) for the entity in question. The information in the *domains* shows to which segment of the database the entity belongs, and "degree" indicates the number of linked entities. An entity linked to a medium has "Degree: 1", while an isolated entity has the value "0". Information on the authorship of the entity and on its editing can, on the one hand, support quality control and, on the other hand, be seen as a micro-publication.
 
-As soon as an entity has been assigned to a *global collection* (i.e. a thematically limited collection), the path appears as further information in the reference data.
+As soon as an entity has been assigned to a *global collection* (i.e. a thematically limited collection), the path appears as further information in the master data.
 
 ## Setting up the database and performing basic configurations
 
@@ -107,7 +107,7 @@ This is followed by a number of fields that define the display and labelling of 
 
 * *Path to a custom css file*: This allows you to use your own user interface display settings, such as fonts and background colours. The full URL to a CSS file must be entered here.
 * *Label for the "new media" page*: This will change the naming of the third menu item on the left of the screen from the default "new media" to "new entities."
-* *Label for the button toggling the local login (leave empty to always show form)*: This results in a SSO (single-sign-on) button being rendered on the login form. See the [operations guide](ops.md#external-authentication) for more details.
+* *Label for the button toggling the local login (leave empty to always show form)*: This results in an SSO (single-sign-on) button being rendered on the login form. See the [operations guide](ops.md#external-authentication) for more details.
 * *Label for the entity name on the search page*: This determines how the entities are displayed for users in the list of search results.
 * *Primary relations* and *secondary relations* together form the caption for media when in gallery view (e.g. under "new entities"). The entities linked via these relations are displayed under the medium.
 
@@ -176,7 +176,7 @@ After saving a newly created user account for the first time, an API key is auto
 
 As a graph database, ConedaKOR manages the information as nodes (entities) and edges (relations). The entities can be assigned to different entity types; for each of these types, a specific set of properties is defined. The use of the individual relationships can also be restricted to specific entity types. In this way, rules are established to govern data input, making the subsequent retrieval of data easier.
 
-Despite these simple basic elements, complex relationships can also be modelled in the database, as demonstrated by the diagram of connections for the ConedaKOR installation of the Institute of Art History at Goethe-Universität Frankfurt am Main ([Link to the examples](https://github.com/coneda/kor_leitfaden_ffm/wiki#verknüpfungsschemata)).
+Despite these simple basic elements, complex relationships can also be modelled in the database, as demonstrated by the diagram of connections for the ConedaKOR installation of the Institute of Art History at Goethe-Universität Frankfurt am Main ([Link to the examples](https://github.com/coneda/kor_leitfaden_ffm/blob/master/leitfaden.md#verknüpfungsschemata)).
 
 Not all entity types have to be assigned concrete entities; they can also be abstract concepts that enable the creation of hierarchies of entity types.
 
@@ -220,8 +220,7 @@ The *type* must be specified for each field, and this selection restricts which 
 
 ConedaKOR offers the following types:
 
-* *string*: Inputting a text or a number that the system does not
-* treat as a numerical value. The text cannot contain breaks, italics, and so forth.
+* *string*: Inputting a text or a number that the system does not treat as a numerical value. The text cannot contain breaks, italics, and so forth.
 * *ISBN*: This field type is intended for inputting ISBN numbers (ISBN-10 or ISBN-13).
 * *multi-line text*: It is possible to input a text of multiple lines.
 * *select*: Allows for the specification of a list of values, which can be selected from a dropdown while entering data.
@@ -233,8 +232,7 @@ ConedaKOR offers detailed options for assigning the same field customized names 
 
 * *Name*: Each newly created field must first be given a label that is machine-readable. This must consist of lower-case letters, and any string of several words must be connected with an underscore.
 * *Label*: The label that is to be displayed later on the entity page is defined here.
-* *Label on edit form*: Allows for the specification of an additional
-* label that the editors will see when inputting and editing in the field.
+* *Label on edit form*: Allows for the specification of an additional label that the editors will see when inputting and editing in the field.
 * *Label on search form*: Controls the label that is retrieved via the search form.
 
 Only those fields for which a value has been entered will be displayed on the
@@ -252,9 +250,9 @@ The display of the fields and their behaviour are controlled with three checkbox
 * *visible on entity page*: Only if this box is checked will the field and the value entered be displayed on the entity page.
 * *identifier*: entity resolution is possible using the field value "/resolve/". For example, an entity "Leonardo" of the type "Person" with a field "gnd_id" that is typed as an *identifier* and contains the value "118640445" would be found via the URL path `/resolve/gnd_id/118640445`.
 
-#### Facilitating the integration Wikidata IDs using the field "wikidata_id"
+#### Facilitating the integration of Wikidata IDs using the field "wikidata_id"
 
-Using the general procedure for creating fields, one can facilitate the semi-automatic transfer of the Wikidata ID to an entity. This procedure is described in the above introduction under [Wikidata lookup](#Schemata-und-Wikidata-LookUp).
+Using the general procedure for creating fields, one can facilitate the semi-automatic transfer of the Wikidata ID to an entity. This procedure is described in the above introduction under [Wikidata lookup](#schemas-and-wikidata-lookup).
 
 The field name must read "wikidata_id", and the Wikidata integration must be activated in the general settings by selecting a language for the interaction between ConedaKOR and Wikidata, see the general settings in the *administration* area. The field type is to be set as a *string*, since Wikidata entity numbers always begin with the prefix "Q".
 
@@ -270,21 +268,21 @@ format.
 
 To stay with the example above:
 
-    <% if (entity.dataset.wikidata_id) { %>
-      <a href="https://viaf.org/viaf/<%= entity.dataset.wikidata_id %>">
-        » Wikidata
+    <% if (entity.dataset.viaf_id) { %>
+      <a href="https://viaf.org/viaf/<%= entity.dataset.viaf_id %>">
+        » VIAF
       </a>
     <% } %>
 
-With `<%= entity.dataset.<Feldname> %>` a specific field value can be used. The condition `<% if (entity.dataset.<Feldname>) { %>` first checks whether the field value has been set and otherwise hides the `<a\>` element.
+With `<%= entity.dataset.<field_name> %>` a specific field value can be used. The condition `<% if (entity.dataset.<field_name>) { %>` first checks whether the field value has been set and otherwise hides the `<a>` element.
 
 ### Relations
 
 #### Definition and explanation
 
-As described below under [Structural elements](#Structural-elements), relations are the second element with which to structure information in ConedaKOR. Again, ConedaKOR distinguishes between the type (the relation) and the concrete application between two entities (the relationship). The relations are also typed in ConedaKOR. By creating a relation, one can establish its designation and adjust which entity types can be connected to one another. This results in an even application of links among the entities and allows for problem-free searching in the database down the line.
+As described above under [Structural elements](#Structural-elements), relations are the second element with which to structure information in ConedaKOR. Again, ConedaKOR distinguishes between the type (the relation) and the concrete application between two entities (the relationship). The relations are also typed in ConedaKOR. By creating a relation, one can establish its designation and adjust which entity types can be connected to one another. This results in an even application of links among the entities and allows for problem-free searching in the database down the line.
 
-Relationships are always two-way, which means that a relationship between entity A and B implies a inverted relationship between B to A. This requires linguistic adjustments when creating the relation so that it remains intelligible (e.g. "is part of" could correspond to "consists of"). Therefore, when viewing one or the other of two linked entities, the link between them will not have an identical label; rather, the label is determined by the perspective of the currently viewed entity.
+Relationships are always two-way, which means that a relationship between entity A and B implies an inverted relationship between B and A. This requires linguistic adjustments when creating the relation so that it remains intelligible (e.g. "is part of" could correspond to "consists of"). Therefore, when viewing one or the other of two linked entities, the link between them will not have an identical label; rather, the label is determined by the perspective of the currently viewed entity.
 
 #### Creating a relation and determining its properties
 
@@ -309,7 +307,7 @@ ConedaKOR supports the use of standards and Wikidata with the following features
 The relations can also be organized into hierarchies. This is done using:
 
 * *parent relation*: Relations of the same name from different schemas can be used here; for example, the entry  "https://cidoc-crm.org/html/cidoc_crm_v7.1.2.html#P14" would apply the property "P14 carried out by (performed)" from the CIDOC CRM to the relation in the database. The hierarchy established here is also relevant when querying the data via the interfaces. It should be noted that the combinations of permitted entity types, which are already restricted by the root type, cannot be expanded by the relation. Therefore, the hierarchy of the relations interacts with that of the entity types.
-* *abstract*: This relation enables the insertion of levels in the hierarchy, which themselves cannot be instantiated as concrete realationships between entities. They are only used for structuring complex data models.
+* *abstract*: This relation enables the insertion of levels in the hierarchy, which themselves cannot be instantiated as concrete relationships between entities. They are only used for structuring complex data models.
 
 ## Entering data and organizing into collections
 
@@ -329,7 +327,7 @@ The creation of an entity is initiated via the *create entity* function, which c
 
 If the entry is interrupted after all mandatory fields have been filled in, the entity can still be saved for editing at a later time. As soon as this is done, the entity receives an entity number relevant to the database. It is visible in the browser's address field (e.g. `<kor-url>/#/entities/1234`). By entering a number in the address field, one can access the corresponding entity without having to make use of the search mask.
 
-Each newly created entity also receives a UUID (Universally Unique Identifier). The UUID is an automatically generated character sequence that unambiguously and persistently identifies the entity worldwide. Based on the UUID, the entity can always be found regardless of changes to the Title/Name fields or to the entity number (in the case of media). The UUID is listed on the entity page under the reference data and can be queried using the search.
+Each newly created entity also receives a UUID (Universally Unique Identifier). The UUID is an automatically generated character sequence that unambiguously and persistently identifies the entity worldwide. Based on the UUID, the entity can always be found regardless of changes to the Title/Name fields or to the entity number (in the case of media). The UUID is listed on the entity page under the master data and can be queried using the search.
 
 How the fields are to be filled depends on the configuration of the individual database. Ideally, the input is supported by help texts created by the administrators. In addition, it is advisable to draft handouts for the editors.
 
@@ -374,13 +372,13 @@ The clipboard allows certain functions to be applied to multiple entities. For e
 Via the *clipboard* function on the left edge of the screen, one can access two dropdown menus:
 
 * With one click via the *selection* menu, one can select all entities of a certain type.
-* The operation to be performed on the selected entities is defined in the *active* menu field.
+* The operation to be performed on the selected entities is defined in the *action* menu.
 
 In addition, the clipboard offers the possibility to merge, into a single entity, entities that have accidentally been created multiple times for the same object. This operation is called "merge."
 
 ### Media and entities entered in error or multiple times 
 
-Entities enter in error can be retrieved and deleted individually. Media and entities that were accidentally entered twice can be merged in a targeted manner. To do this, place both on the clipboard, select them, and combine using the merge command.
+Entities entered in error can be retrieved and deleted individually. Media and entities that were accidentally entered twice can be merged in a targeted manner. To do this, place both on the clipboard, select them, and combine using the merge command.
 
 ## Using the database for research
 

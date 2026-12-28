@@ -5,7 +5,7 @@ scopes:
     authentication: |
       object level access requires 'view', 'create',
       'edit', 'delete', 'tagging' or 'view_meta'
-      permissons on the respective collection. For example: merging entities A
+      permissions on the respective collection. For example: merging entities A
       and B into C requires 'delete' on A's and B's collections as well as
       'create' on C's collection.
     endpoints:
@@ -52,25 +52,25 @@ scopes:
             name: file_name
             type: string
             description: |
-              only return entities having a uploaded file with the given name,
+              only return entities having an uploaded file with the given name,
               will only return media entities
           -
             name: file_type
             type: content type
             description: |
-              only return entities having a uploaded file with the given content
+              only return entities having an uploaded file with the given content
               type, will only return media entities
           -
             name: datahash
             type: string
             description: |
-              only return entities having a uploaded file matching the given
+              only return entities having an uploaded file matching the given
               SHA1 hash, will only return media entities
           -
             name: file_size
             type: file size
             description: |
-              only return entities having a uploaded file with the given file
+              only return entities having an uploaded file with the given file
               size
           -
             name: created_after
@@ -111,7 +111,7 @@ scopes:
             type: "true"
             description: |
               only return entities that have been previously flagged as invalid
-              (typically by a import script)
+              (typically by an import script)
           -
             name: user_group_id
             type: integer
@@ -224,12 +224,12 @@ scopes:
               no_name_statement: |
                 one of unknown, not_available, empty_name, enter_name to
                 indicate if a name will be supplied or why not
-              comment: 'a arbitrary string'
+              comment: 'an arbitrary string'
               kind_id: the id of the kind to assign to the entity
               collection_id: the id of the collection to add the entity to
-              subtype: 'a arbitrary string'
+              subtype: 'an arbitrary string'
               medium_attributes: |
-                medium kind only: a object with keys document and/or image and
+                medium kind only: an object with keys document and/or image and
                 file upload values. When file data is sent via this attribute,
                 the entire request has to be formatted as
                 "application/x-www-form-urlencoded" (for historic reasons)
@@ -238,14 +238,14 @@ scopes:
                 and lock_version (set id for existing datings and _destroy to
                 delete)
               synonyms: 'a newline separated list'
-              dataset: "a object with keys matching the kind's custom field names"
+              dataset: "an object with keys matching the kind's custom field names"
               properties: a list of objects with keys label and value
               user_group_name: the name of a user group to add the new entity to
               relation_name: the name of a relation to relate the new entity with
               target_entity_id: the id of another entity to relate the new entity to
               tag_list: strings, a list of tags to add to the entity
       -
-        description: update a entity
+        description: update an entity
         path: '/:id'
         method: 'patch, put'
         params:
@@ -267,19 +267,19 @@ scopes:
               no_name_statement: |
                 one of unknown, not_available, empty_name, enter_name to
                 indicate if a name will be supplied or why not
-              comment: 'a arbitrary string'
+              comment: 'an arbitrary string'
               kind_id: the id of the kind to assign to the entity
               collection_id: the id of the collection to add the entity to
-              subtype: 'a arbitrary string'
+              subtype: 'an arbitrary string'
               medium_attributes: |
-                medium kind only: a object with keys document and/or image and
+                medium kind only: an object with keys document and/or image and
                 file upload values
               datings_attributes: |
                 a list of objects with keys id, _destroy, label, dating_string
                 and lock_version (set id for existing datings and _destroy to
                 delete)
               synonyms: 'a newline separated list'
-              dataset: "a object with keys matching the kind's custom field names"
+              dataset: "an object with keys matching the kind's custom field names"
               properties: a list of objects with keys label and value
               user_group_name: the name of a user group to add the new entity to
               relation_name: the name of a relation to relate the new entity with
@@ -288,7 +288,7 @@ scopes:
               lock_version: see general api description
 
       -
-        description: update a entity's tags
+        description: update an entity's tags
         path: '/:id/update_tags'
         method: 'patch'
         params:
@@ -303,7 +303,7 @@ scopes:
             values:
               tags: strings, a list of tags to add to the entity
       -
-        description: remove (soft-delete) a entity
+        description: remove (soft-delete) an entity
         path: '/:id'
         method: 'delete'
         params:
@@ -323,7 +323,7 @@ scopes:
             required: true
             description: the id of the entity to merge into
           -
-            name: entitiy_ids
+            name: entity_ids
             type: integers
             required: true
             description: |
@@ -340,19 +340,19 @@ scopes:
               no_name_statement: |
                 one of unknown, not_available, empty_name, enter_name to
                 indicate if a name will be supplied or why not
-              comment: 'a arbitrary string'
+              comment: 'an arbitrary string'
               kind_id: the id of the kind to assign to the entity
               collection_id: the id of the collection to add the entity to
-              subtype: 'a arbitrary string'
+              subtype: 'an arbitrary string'
               medium_attributes: |
-                medium kind only: a object with keys document and/or image and
+                medium kind only: an object with keys document and/or image and
                 file upload values
               datings_attributes: |
                 a list of objects with keys id, _destroy, label, dating_string
                 and lock_version (set id for existing datings and _destroy to
                 delete)
               synonyms: 'a newline separated list'
-              dataset: "a object with keys matching the kind's custom field names"
+              dataset: "an object with keys matching the kind's custom field names"
               properties: a list of objects with keys label and value
               user_group_name: the name of a user group to add the new entity to
               relation_name: the name of a relation to relate the new entity with
@@ -374,7 +374,7 @@ scopes:
             required: true
             description: the relation name to relate the entities with
           -
-            name: entitiy_ids
+            name: entity_ids
             type: integers
             required: true
             description: the ids of the entities to be related
@@ -399,7 +399,7 @@ scopes:
             required: true
             description: the ids of the entities to be checked
         result: |
-          a object with a keys for each requested entity's id and values
+          an object with keys for each requested entity's id and values
           indicating the entity's existence (true, false)
 
   -
@@ -509,7 +509,7 @@ scopes:
           A paginated result containing matching relationships. This endpoint
           behaves differently than most other endpoints as reading relationships
           yields a different format to what is expected when modifying
-          relationship. Here, we are returing a list of 'directed'
+          relationship. Here, we are returning a list of 'directed'
           relationships including the relation name in its correct direction.
           Each result has keys 'to', and 'relation' containing information on
           the target entity as well as the relation. This has been done to
@@ -557,7 +557,7 @@ scopes:
                 delete)
               properties: a list of objects with keys label and value
       -
-        description: update a existing (two-way) relationship
+        description: update an existing (two-way) relationship
         path: '/:id'
         method: 'put, patch'
         params:
@@ -661,8 +661,8 @@ scopes:
               name: 'the name of the kind (required)'
               plural_name: 'the plural name of the kind (required)'
               description: a description
-              tagging: '[boolean] wheter to activate tagging for this kind'
-              name_label: the label or the name field
+              tagging: '[boolean] whether to activate tagging for this kind'
+              name_label: the label of the name field
               dating_label: |
                 the (default) label for new datings added to entities of this
                 kind
@@ -688,8 +688,8 @@ scopes:
               name: 'the name of the kind (required)'
               plural_name: 'the plural name of the kind (required)'
               description: a description
-              tagging: '[boolean] wheter to activate tagging for this kind'
-              name_label: the label or the name field
+              tagging: '[boolean] whether to activate tagging for this kind'
+              name_label: the label of the name field
               dating_label: |
                 the (default) label for new datings added to entities of this
                 kind
@@ -776,7 +776,7 @@ scopes:
                 only be used as parent for other relations
               schema: the schema this kind belongs to
               url: the (schema) url
-              identifier: a identifier (e.g. wikipedia property id)
+              identifier: an identifier (e.g. wikipedia property id)
               reverse_identifier: |
                 the identifier for a reverse relation (e.g. wikipedia property
                 id)
@@ -803,7 +803,7 @@ scopes:
                 only be used as parent for other relations
               schema: the schema this kind belongs to
               url: the (schema) url
-              identifier: a identifier (e.g. wikipedia property id)
+              identifier: an identifier (e.g. wikipedia property id)
               reverse_identifier: |
                 the identifier for a reverse relation (e.g. wikipedia property
                 id)
@@ -877,9 +877,9 @@ scopes:
               kind_admin: whether the user is allowed to change kinds
               admin: whether the user is allowed to change other user accounts
               default_collection_id: |
-                the default collecton for this user when creating new entities
+                the default collection for this user when creating new entities
               parent_username: a user to inherit permissions from
-              api_key: a api key
+              api_key: an api key
       -
         description: update a user
         path: ''
@@ -895,7 +895,7 @@ scopes:
               name: the login name
               email: the email address
               active: '[boolean] whether the user account is active'
-              plain_password: a password (omit to keep current passwor)
+              plain_password: a password (omit to keep current password)
               plain_password_confirmation: the password confirmation
               locale: the user's locale
               expires_at: '[timestamp] when the account will expire'
@@ -905,9 +905,9 @@ scopes:
               kind_admin: whether the user is allowed to change kinds
               admin: whether the user is allowed to change other user accounts
               default_collection_id: |
-                the default collecton for this user when creating new entities
+                the default collection for this user when creating new entities
               parent_username: a user to inherit permissions from
-              api_key: a api key
+              api_key: an api key
       -
         description: delete a user
         path: '/:id'
@@ -974,8 +974,8 @@ scopes:
               plain_password_confirmation: the password confirmation
               locale: the user's locale
               default_collection_id: |
-                the default collecton for this user when creating new entities
-              api_key: a api key
+                the default collection for this user when creating new entities
+              api_key: an api key
         result: a message confirming the changes
 
   -
@@ -987,7 +987,7 @@ scopes:
       cookie and therefore require a user agent with cookie capabilities.
     endpoints:
       -
-        description: rerieve the current session information
+        description: retrieve the current session information
         path: '/session'
         result: |
           a record describing the current session including the current user if
@@ -1022,7 +1022,7 @@ scopes:
       -
         description: retrieve all UI translations
         path: '/translations'
-        result: a object representing all translations by locale
+        result: an object representing all translations by locale
       -
         description: general information on this ConedaKOR instance
         path: '/info'
@@ -1040,7 +1040,7 @@ scopes:
       -
         description: retrieve all current settings
         path: '/settings'
-        result: a object representing all current settings
+        result: an object representing all current settings
       -
         description: change the settings
         üath: '/settings'
@@ -1080,7 +1080,7 @@ scopes:
               max_file_upload_size: |
                 [integer] maximum file size for uploads [MB]
               max_results_per_request: |
-                [integer] maxium number of results per request
+                [integer] maximum number of results per request
               max_included_results_per_result: |
                 [integer] maximum number of included objects per result
               session_lifetime: '[integer] session lifetime [seconds]'
@@ -1115,8 +1115,8 @@ scopes:
               help_clipboard.en: clipboard help text (en)
               help_clipboard.de: clipboard help text (de)
               sources_release: source code url for the closest release
-              sources_pre_release: source code url for the closest preease
-              sources_default: defeault source code url
+              sources_pre_release: source code url for the closest prerelease
+              sources_default: default source code url
               repository_uuid: override the generated repository UUID
         result: a message confirming the changes
 
@@ -1593,7 +1593,7 @@ scopes:
             description: list of information aspects on the domain to include
             values:
               - 'permissions (permissions for all user groups)'
-              - 'counts (a entity count)'
+              - 'counts (an entity count)'
               - 'owner (the user record for the domain, personal domains only)'
               - 'technical (timestamps, lock_version)'
         result: a paginated result containing matching domains
@@ -1624,7 +1624,7 @@ scopes:
             values:
               name: the domain name
               permissions: |
-                A structure indicating user access for this domain: A object
+                A structure indicating user access for this domain: An object
                 with keys view, edit, create, delete, download_originals,
                 tagging, view_meta and values of integer arrays listing the
                 relevant user groups.
@@ -1641,7 +1641,7 @@ scopes:
             values:
               name: the domain name
               permissions: |
-                A structure indicating user access for this domain: A object
+                A structure indicating user access for this domain: An object
                 with keys view, edit, create, delete, download_originals,
                 tagging, view_meta and values of integer arrays listing the
                 relevant user groups.

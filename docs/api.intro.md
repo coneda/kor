@@ -10,7 +10,7 @@ type.
 - [Parameters](#parameters)
 - [Object responses](#object-responses)
 - [Collection responses](#collection-responses)
-- [Acknoledgement responses](#acknoledgement-responses)
+- [Acknowledgement responses](#acknowledgement-responses)
 - [Endpoint reference](#endpoint-reference)
 
 ## General
@@ -36,15 +36,15 @@ In this documentation we show JSON content as parsed JavaScript objects, e.g.
 ## Authentication
 
 Authentication is not required in which case returned results reflect the 'guest'
-user's access level. API requests may include a authentication key in order to
+user's access level. API requests may include an authentication key in order to
 receive content with elevated permissions. The key can be passed in one of the
 following ways:
 
-* as a HTTP param `api_key` given as query string parameter or as JSON encoded
+* as an HTTP param `api_key` given as query string parameter or as JSON encoded
   body parameter
-* as a HTTP request header `HTTP_API_KEY`
-* as a HTTP request header `API_KEY`
-* as a HTTP request header `api_key`
+* as an HTTP request header `HTTP_API_KEY`
+* as an HTTP request header `API_KEY`
+* as an HTTP request header `api_key`
 
 The api key for each user can be retrieved through the profile page or (as a
 user admin) through the users edit page in the user manager.
@@ -56,7 +56,7 @@ results**:
 
 * `page` [integer] The result page for paginated results
 * `per_page` [integer] The amount of results per page for paginated
-  results. The value is capped by the setting "maxium number of results per
+  results. The value is capped by the setting "maximum number of results per
   request".
 * `include` [strings] A list of information aspects to include, this parameter
   is described in detail for the endpoint to retrieve a single record but
@@ -65,7 +65,7 @@ results**:
 Some updating endpoints allow for a parameter `lock_version`. If it is used,
 the updated resource's lock_version is compared to the given value and the
 update is denied if the values don't match. This can be used to prevent
-accidental overwrites when competing updates occurr on the same resource.
+accidental overwrites when competing updates occur on the same resource.
 
 For parameters specific to the respective endpoint, see the
 [endpoint reference](#endpoint-reference) below.
@@ -92,7 +92,7 @@ simple object containing just that record, e.g.
 GET /kinds/1
 
 {
-  "id": 123,
+  "id": 1,
   "name": "person",
   "plural_name": "people",
   ...
@@ -101,7 +101,7 @@ GET /kinds/1
 
 ## Collection responses
 
-Whenever a endpoint returns **multiple paginated results**, the result will be
+Whenever an endpoint returns **multiple paginated results**, the result will be
 wrapped into an object with the form
 
 ```
@@ -115,7 +115,7 @@ GET /kinds
 }
 ```
 
-## Acknoledgement responses
+## Acknowledgement responses
 
 Requests that **modify a record** will always be answered with the modified
 record as well as a message indicating the modification applied. Also the

@@ -1,6 +1,6 @@
 # ConedaKOR documentation | System administrators
 
-[Moritz Schepp](https://orcid.org/0000-0003-4237-816X)(Writing – original draft)
+[Moritz Schepp](https://orcid.org/0000-0003-4237-816X) (Writing – original draft)
 [Thorsten Wübbena](https://orcid.org/0000-0001-8172-6097) (Validation)
 
 
@@ -29,14 +29,14 @@ This is the ConedaKOR system administrator's guide. It covers system requirement
 
 ## Requirements
 
-ConedaKOR is a web application written with (Ruby on Rails)[https://rubyonrails.org] and it relies on MariaDB (or MySQL) and Elasticsearch for data storage and search. We also recommend setting up Apache as a reverse proxy. We will need the following components:
+ConedaKOR is a web application written with [Ruby on Rails](https://rubyonrails.org) and it relies on MariaDB (or MySQL) and Elasticsearch for data storage and search. We also recommend setting up Apache as a reverse proxy. We will need the following components:
 
 * 2 CPUs and 4GB RAM for most installations (recommendation)
 * 30GB (linux and ConedaKOR) plus whatever amount of media you will store (recommendation)
-* A exclusive DNS domain pointing to the server's ip
+* An exclusive DNS domain pointing to the server's ip
 * A Linux installation: We are testing with Debian (currently version 11 "bullseye"). We expect ConedaKOR to work just fine with other distributions.
-* A MTA (compatible with sendmail)
-* Ruby and development headers:
+* An MTA (compatible with sendmail)
+* Ruby and development headers
 * MariaDB
 * MariaDB client and development headers
 * Apache
@@ -60,7 +60,7 @@ We create a dedicated user to run ConedaKOR itself as well as Elasticsearch:
 useradd -m app
 ```
 
-We also prepare the Database, we type `mysql` to use the MariaDB console and then we add permissions for new database user:
+We also prepare the Database, we type `mysql` to use the MariaDB console and then we add permissions for a new database user:
 
 ```
 grant all on kor.* to 'kor'@'localhost' identified by 'kor';
@@ -79,7 +79,7 @@ When the editor opens, add the following content and then press `CTRL-x` and the
 
 ```
 <VirtualHost *:80>
-  ServerName kor
+  ServerName kor.example.com
   DocumentRoot /var/rack/kor/current/public
 
   <Location />
@@ -95,7 +95,7 @@ We can now activate the configuration
 a2ensite kor
 ```
 
-To install Elastisearch, we download it from elastic.co, extract it and configure it:
+To install Elasticsearch, we download it from elastic.co, extract it and configure it:
 
 ``` shell
 cd /opt
@@ -107,17 +107,19 @@ cd elastic
 nano config/jvm.options
 ```
 
-When the editor opens, look for the two lines `-Xms1g` and `-Xmx1g`, change them to look like following snippet and then press `CTRL-x` and then `y`:
+When the editor opens, look for the two lines `-Xms2g` and `-Xmx2g`, change them to look like the following snippet and then press `CTRL-x` and then `y`:
 
 ```
 -Xms1g
 -Xmx1g
 ```
 
-Now, we give all the files in the `elastic` directory to our new `app`. We also add a configuration for systemd so that elasticsearch is started on boot and restarted when it crashes:
+Now, we give all the files in the `elastic` directory to our new user `app`. We also add a configuration for systemd so that elasticsearch is started on boot and restarted when it crashes:
 
+``` shell
 chown -R app: .
 nano /etc/systemd/system/elastic.service
+```
 
 When the editor opens, add the following content and then press `CTRL-x` and then `y`:
 
@@ -153,10 +155,10 @@ We recommend setting up a directory structure as follows. This makes updates a l
 
 ```
 /var/rack/kor/
-- current -> releases/v4.1.0
+- current -> releases/4.1.0
 - shared/
 - releases/
-  - v4.1.0
+  - 4.1.0
 ```
 
 The `current` symlink will always reference the current version in `releases`, `shared` will hold everything that needs to be kept when updating ConedaKOR. So we continue **as user app**:
@@ -197,6 +199,7 @@ SECRET_KEY_BASE=<generate me with pwgen>
 We can now install all required ruby gems and initialize the database (**as user
 app**):
 
+``` shell
 cd current
 bin/bundle config set --local path /var/rack/kor/shared/bundle
 bin/bundle config set --local without 'development:test'
@@ -204,13 +207,16 @@ bin/bundle install
 
 RAILS_ENV=production bin/bundle exec rake db:setup
 RAILS_ENV=production bin/bundle exec bin/kor index-all
+```
 
 Now, we can enable and start apache:
 
+``` shell
 systemctl enable apache2
 systemctl start apache2
+```
 
-With that, ConedaKOR should be available at http://app.example.com
+With that, ConedaKOR should be available at http://kor.example.com
 
 ## Configuration
 
@@ -234,14 +240,14 @@ all data.
 ### Unauthenticated access
 
 If you create a user with the username `guest`, every unauthenticated access
-will be treated as if user `guest` had made it. This gives enables you to define
+will be treated as if user `guest` had made it. This enables you to define
 exactly what permissions to grant in this case. If it doesn't exist, the app
 will require authentication.
 
 ### Permission inheritance
 
 You may enter a parent username for every user. This way, the user will also be
-able to all the parts of the application his parent has access to.
+able to access all the parts of the application his parent has access to.
 
 ### External authentication
 
@@ -250,7 +256,7 @@ with the credentials provided by the user from the login form. This allows
 flexible authentication via external sources such as PAM, LDAP or
 ActiveDirectory.
 
-Internal users take preceedence over users authenticating via a script.
+Internal users take precedence over users authenticating via a script.
 
 The script can be written in the language of your choice. Username and password
 are passed on to it through two environment variables `KOR_USERNAME_FILE` and
@@ -293,7 +299,7 @@ for examples and description of the available options.
 
 This may be combined with script based authentication sources. Authentication is
 only triggered on GET `/env_auth` which falls back to the login form if the
-environment authentication was not successfull.
+environment authentication was not successful.
 
 If you configure any env auth sources, a button will appear above the login form
 to notify users of that possibility. If they choose to use it, they are
@@ -315,11 +321,11 @@ done by:
 Also, if you don't save the source code of ConedaKOR with your backup, store the
 version last used.
 
-We recommend a backup solution using (rsync)[https://rsync.samba.org/] or
-(borgbackup)[https://www.borgbackup.org/]. If you are concerned that the
+We recommend a backup solution using [rsync](https://rsync.samba.org/) or
+[borgbackup](https://www.borgbackup.org/). If you are concerned that the
 downtime during backups might be too long, please have a look at copy-on-write
 systems on file system or block device level, for example
-(btrfs)[https://btrfs.wiki.kernel.org/] or (lvm)[https://sourceware.org/lvm2/].
+[btrfs](https://btrfs.readthedocs.io/) or [lvm](https://sourceware.org/lvm2/).
 With that, Apache can usually be restarted after less than a second.
 
 ## Restore
@@ -329,12 +335,12 @@ To restore from a previous backup
 1. restore data (and potentially the config file) from the backup
 2. import the database dump
 3. deploy the relevant version of ConedaKOR
-6. refresh the elasticsearch index: 
+4. refresh the elasticsearch index:
    `RAILS_ENV=production bundle exec bin/kor index-all`
 
 ## Updates
 
-Given the above directory structure, updates are straight forward:
+Given the above directory structure, updates are straightforward:
 
 * make a backup
 * make sure the new version is compatible with your current system and install
@@ -391,7 +397,7 @@ Log messages are sent to `log/production.log`. The log level can be configured
 in `config/environments/production.rb`.
 
 The file will likely grow fast. We can use logrotate to make it more manageable,
-here is a example config file (e.g. to be stored as `/etc/logrotate.d/kor`):
+here is an example config file (e.g. to be stored as `/etc/logrotate.d/kor`):
 
 ```
 "/path/to/kor/log/*.log" {
@@ -474,7 +480,7 @@ To lower this burden, ConedaKOR has the ability to transform into a static page.
 In this form, it consists of only HTML, JavaScript and CSS which is usually
 cheap to deploy in generic datacenters. When this mode is active, the data can
 still be viewed and basic search functionality is available. All functionality
-requiring a backend storage is disabled so static mode ist most suitable for
+requiring a backend storage is disabled so static mode is most suitable for
 when the project has been concluded and no further changes are made to the data.
 
 To activate static mode, run

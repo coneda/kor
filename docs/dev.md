@@ -4,11 +4,11 @@
 [Thorsten Wübbena](https://orcid.org/0000-0001-8172-6097) (Validation)
 
 This is a short introduction to the ConedaKOR Source-Code as well as the
-functionality its APIs exposes.
+functionality its APIs expose.
 
 Often, it is not necessary to modify the Source to achieve the desired result.
 For example, to visualize data in a different way than the default frontend
-provides, writing a html component and having it interact with ConedaKOR's
+provides, writing an HTML component and having it interact with ConedaKOR's
 JSON API is sufficient. On the other hand, making changes to the way data is
 handled internally requires modifications to the source code.
 
@@ -64,7 +64,7 @@ derivative controllers directly, see for example `EntitiesController`.
 
 **Database interaction** happens in the models (one class per database table)
 making heavy use of Rails database associations and callbacks. For example:
-While creating and updating relationships is done with `Relationship` (a
+While creating and updating relationships is done with `Relationship` (an
 undirected graph, in a sense), behind the scenes `DirectedRelationship` is used
 to synchronize a second table as a directed graph. Then, when reading, we are
 reading from the directed graph (see `RelationshipsController` and
@@ -87,13 +87,13 @@ support for an array of image formats, see also
 video, can be added in `lib/paperclip_processors`. Media transformation
 (rotating, flipping etc.) can be added in `lib/media/transformations`.
 
-ConedaKOR includes two **test suites**, a unit test suite (`spec`) and a e2e
+ConedaKOR includes two **test suites**, a unit test suite (`spec`) and an e2e
 test suite (`features`). Together, they provide a test coverage of 85% or
 more. See below how to run the tests.
 
 ### Frontend
 
-The frontend is implemented as a npm package using riotjs, sass and zepto. All
+The frontend is implemented as an npm package using riotjs, sass and zepto. All
 frontend code can be found in the `widgets` directory.
 
 Refer to the `"scripts"` section within `package.json` for an overview of
@@ -105,7 +105,7 @@ to changes. The format of the fragment is kept in the form of `#<path>?<query>`
 which allows packing complex data structures within the url fragment. In general
 the path determines which component is being mounted and the query can
 optionally relay parameters to the component. For more details, refer to
-`widgets/lib/routing.js.coffee`.
+`widgets/lib/routing.js`.
 
 All styles are coming together at the `widgets/app.scss` file where all other
 stylesheets are loaded from. This is also where css properties can be defined
@@ -113,7 +113,7 @@ to set up the color scheme.
 
 ### APIs
 
-ConedaKOR ships with two APIs, a JSON api and a OAI-PMH repository. The JSON API
+ConedaKOR ships with two APIs, a JSON API and an OAI-PMH repository. The JSON API
 is best suited for application development, for example when implementing custom
 frontend functionality or visualizations. OAI-PMH was designed for structured
 data exchange between data repositories and is therefore a good fit for any kind
@@ -121,11 +121,11 @@ of archival.
 
 #### JSON
 
-The API's documentation is extensive so we gave it it's own place and made it
-part of ConedaKOR itself, please refer to the api documentation. It is available
-with each ConedaKOR installation since version 5, for example:
+The API's documentation is extensive so we gave it its own place and made it
+part of ConedaKOR itself. It is available with each ConedaKOR installation since
+version 5 by adding `/api` to the installation's url, for example:
 
-https://kor.example.com/api
+https://kor.uni-frankfurt.de/api
 
 #### OAI-PMH
 
@@ -143,7 +143,7 @@ further information on available verbs and on how to use them.
 
 The api will retrieve entities and relationships according to the authenticated
 user's permissions. Kinds and relations are available without authentication.
-Please check out [Authentication](#authentication) for how to use an api key.
+Please check out [Authentication](api.intro.md#authentication) for how to use an api key.
 
 Two formats are available: `oai_dc` and `kor`. While the former is only
 maintained to fulfill the OAI-PMH specification, the latter gives full access to
@@ -158,11 +158,11 @@ versions, should the need arise.
 
 ## Generating docker images
 
-With docker installed, `docker-compose build` can be used to build docker images
-for commits >= v5.0.0. The command Will build a production image based on the
+With docker installed, `docker compose build` can be used to build docker images
+for commits >= v5.0.0. The command will build a production image based on the
 current commit. This also builds the frontend.
 
-See our (Docker Setup Guide)[#docker.md] for details on how to use the image.
+See our [Docker Setup Guide](docker.md) for details on how to use the image.
 
 ## Development Tooling
 
@@ -178,11 +178,11 @@ Also, install the guest additions plugin:
 
 Then bring up the vagrant VM:
 
-    vagrant up dev
+    vagrant up
 
 SSH into the resulting VM and start the KOR development server:
 
-    vargant ssh
+    vagrant ssh
     cd /vagrant
     bundle exec rails s -b 0.0.0.0
 
@@ -195,7 +195,7 @@ Depending on the branch/commit you are using, this may or may not have a working
 frontend. To ensure a frontend that is in line with the current source code
 version, open a second terminal and run
 
-    vargant ssh
+    vagrant ssh
     cd /vagrant
     npm run dev
 
@@ -204,7 +204,7 @@ changes occur.
 
 ### Showing media in development
 
-In the development environment, images are not being shown. Instead, a icon
+In the development environment, images are not being shown. Instead, an icon
 representing the medium's content_type is displayed. If you'd like to see the
 actual images nevertheless, use
 
@@ -222,7 +222,7 @@ or the integration tests:
 
     bundle exec cucumber features/
 
-Be aware that this will spawn a real browser to conduct the tests, If you prefer
+Be aware that this will spawn a real browser to conduct the tests. If you prefer
 headless testing, you may use headless firefox by setting an environment
 variable:
 

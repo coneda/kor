@@ -32,6 +32,8 @@ Find out how to extend ConedaKOR and how to use its APIs
 
 [… read more](dev.md)
 
+The JSON API has its own documentation. Every installation provides it at `/api`, for example at https://kor.uni-frankfurt.de/api.
+
 Videos:
 
 * [Writing a UI component with ConedaKOR as a backend](https://www.youtube.com/watch?v=0dWDk4LCl4I)

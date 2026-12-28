@@ -148,7 +148,7 @@ de:
     generator_directive: |
       Für Beispiele siehe
       <a
-        href="https://github.com/coneda/kor_leitfaden_ffm/wiki#generatoren-definieren"
+        href="https://github.com/coneda/kor/blob/master/docs/user.md#defining-generators-to-enable-linking"
         target="_blank"
         rel="noopener"
       >unsere Dokumentation</a>
