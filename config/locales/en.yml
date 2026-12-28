@@ -295,7 +295,7 @@ en:
       max_file_upload_size: "maximum file size for uploads [MB]"
       max_foreground_group_download_size: 
         maximum size for foreground downloads of collections [MB]"
-      max_results_per_request: "maxium number of results per request"
+      max_results_per_request: "maximum number of results per request"
       max_included_results_per_result: "maximum number of included objects per result"
       sources_release: 'source code url for the closest release'
       sources_pre_release: 'source code url for the closest pre-release'
@@ -1069,7 +1069,7 @@ en:
         credential_admin: create and edit user groups
         user_admin: user administration
         collection_admin: create and edit domains
-        relation_admin: acreate and edit relations
+        relation_admin: create and edit relations
         developer: developer
         expires_at: expires at
         created_at: created at
