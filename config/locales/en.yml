@@ -299,7 +299,7 @@ en:
       max_included_results_per_result: "maximum number of included objects per result"
       sources_release: 'source code url for the closest release'
       sources_pre_release: 'source code url for the closest pre-release'
-      sources_default: 'defeault source code url'
+      sources_default: 'default source code url'
       # address: address
       # domain: domain
       maintainer_mail: Maintainer email address
@@ -457,7 +457,7 @@ en:
       one: "life data"
     datahash:
       one: "hash"
-      other: "hashs"
+      other: "hashes"
     megabyte:
       one: "megabyte"
       other: "megabytes"
@@ -510,7 +510,7 @@ en:
     search: "search"
     expert_search: "expert search"
     search_results: "search results"
-    the_target_entity: "the traget entity"
+    the_target_entity: "the target entity"
     the_source_entity: "the source entity"
     browser: "browser"
     user_groups: "personal collections"
@@ -583,7 +583,7 @@ en:
     reverse_name:
       one: "reversal"
     translated_reverse_name:
-      one: "lokalized reversal"
+      one: "localized reversal"
     prename:
       one: "forename"
       other: "forenames"
@@ -742,14 +742,14 @@ en:
         The KOR system %{url} has reset your password successfully.
       new_credentials: |
         your login details are
-        Benutzername: %{username}
-        Passwort: %{password}
+        Username: %{username}
+        Password: %{password}
       reset_credentials: |
         your new login details are
-        Benutzername: %{username}
-        Passwort: %{password}
+        Username: %{username}
+        Password: %{password}
       download_ready: |
-        The KOR system %{url} has provided a download four you. Please follow 
+        The KOR system %{url} has provided a download for you. Please follow 
         this link to download the file:
         
         %{link}
@@ -770,7 +770,7 @@ en:
     guest_cant_create_zipfile: |
       The zip file is too large to create immediately. We can build the file in
       the background and notify you once its ready for download. However, this
-      is only aailable to registered users since it requires an email address.
+      is only available to registered users since it requires an email address.
       Please sign up with a account and try again.
     date_parsing_failed: "the entered date could not be identified"
     destination_not_given: "you have to chose an entity as a target"
